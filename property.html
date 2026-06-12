@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title id="meta-title">Riad des Murmures Éternels | Riad Elite Marrakech</title>
+  <meta id="meta-desc" name="description" content="Demeure d'exception au cœur de la Médina de Marrakech. 6 chambres, piscine chauffée, hammam & spa."/>
+  
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#884b3a", // Terracotta
+            "secondary": "#735c00",
+            "brass": "#e9c349", // Laiton/Gold
+            "background": "#fcf9f8",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f6f3f2",
+            "surface-container-high": "#eae7e7",
+            "on-surface": "#1c1b1b",
+            "on-surface-variant": "#53433f",
+            "outline-variant": "#d8c2bc",
+            "primary-container": "#a66351",
+            "on-primary-container": "#fffbff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "unit": "8px",
+            "container-max": "1440px",
+            "margin-mobile": "20px"
+          },
+          fontFamily: {
+            "display": ["Libre Caslon Text", "serif"],
+            "body": ["Manrope", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fcf9f8; color: #1c1b1b; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .brass-border { border: 1px solid #e9c349; }
+    .terracotta-bg { background-color: #884b3a; }
+    .hero-gradient { background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%); }
+    #property-map { height: 380px; width: 100%; }
+    .rtl-mode .direction-icon { transform: scaleX(-1); }
+  </style>
+</head>
+<body class="font-body text-base antialiased flex flex-col min-h-screen">
+
+  <!-- Header Section -->
+  <header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max mx-auto">
+      <div class="flex items-center gap-8">
+        <a class="font-display text-3xl font-bold text-primary tracking-tight" href="index.html">Riad Elite</a>
+        <nav class="hidden md:flex gap-8 items-center">
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="search.html" data-i18n="nav_listings">Listings</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="about.html" data-i18n="nav_about">About</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="contact.html" data-i18n="nav_contact">Contact</a>
+        </nav>
+      </div>
+      
+      <!-- Selectors -->
+      <div class="flex items-center gap-6 text-sm uppercase tracking-wider">
+        <!-- Language Switcher -->
+        <div class="flex gap-2">
+          <span class="cursor-pointer font-bold select-none text-primary" data-lang-select="fr">FR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="en">EN</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="ar">AR</span>
+        </div>
+        <!-- Currency Switcher -->
+        <div class="flex gap-2 font-bold border-l border-outline-variant/30 pl-4 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-4">
+          <span class="cursor-pointer select-none text-primary" data-currency-select="MAD">MAD</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="EUR">EUR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="USD">USD</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content pt-24 -->
+  <main class="flex-grow pt-24">
+    
+    <!-- Gallery Hero Grid -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-unit">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 h-[500px] md:h-[650px]" id="gallery-container">
+        <!-- Built dynamically from listing images -->
+      </div>
+    </section>
+
+    <!-- Quick characteristics bar -->
+    <section class="bg-surface-container-low py-6 px-margin-mobile md:px-margin-desktop mt-8">
+      <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex gap-8 items-center overflow-x-auto pb-2 md:pb-0 w-full md:w-auto" id="quick-specs">
+          <!-- Populated in JS -->
+        </div>
+        <div class="flex flex-col items-end gap-1 w-full md:w-auto">
+          <span class="font-display text-3xl text-primary font-bold" id="detail-price">-</span>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant" id="detail-availability">Disponible</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Split Panel (Info vs Booking/Distance Workspace) -->
+    <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Left side: Description & Specs -->
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xs uppercase font-bold tracking-widest bg-primary-container/20 text-primary px-3 py-1 rounded-full border border-outline-variant/40" id="detail-category">-</span>
+          <span class="text-xs uppercase font-bold tracking-widest terracotta-bg text-white px-3 py-1 rounded-full" id="detail-status">-</span>
+        </div>
+        
+        <h2 class="font-display text-3xl md:text-4xl text-on-surface mb-6" id="detail-heading">-</h2>
+        
+        <!-- Text Rich Description -->
+        <div class="space-y-6 text-on-surface-variant leading-relaxed font-body text-base" id="detail-description">
+          <!-- Populated in JS -->
+        </div>
+
+        <!-- Acquisition Foreigners Alert banner -->
+        <div class="mt-8 bg-primary/5 border border-primary/20 p-4 rounded flex gap-3 items-center text-xs text-primary font-bold">
+          <span class="material-symbols-outlined text-xl">gavel</span>
+          <p data-i18n="acquisition_foreigner_notice">Acquisition 100% autorisée pour les étrangers. Titre foncier validé par l'agence.</p>
+        </div>
+
+        <!-- Amenities Grid -->
+        <div class="mt-16">
+          <h3 class="font-display text-xl text-on-surface mb-6" data-i18n="similar_properties">Équipements &amp; Prestations</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-12" id="detail-amenities">
+            <!-- Populated in JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Distance Buyer space widget + contact form -->
+      <div class="lg:col-span-4 space-y-8">
+        
+        <!-- Distance Buyer widget -->
+        <div class="p-6 bg-white border border-outline-variant/30 rounded-lg shadow-md">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-primary text-2xl">flight_takeoff</span>
+            <h3 class="font-display text-lg font-bold text-on-surface" data-i18n="distance_buyer_title">Espace Acheteur à Distance</h3>
+          </div>
+          <p class="text-xs text-on-surface-variant leading-relaxed mb-6 font-body" data-i18n="distance_buyer_desc">
+            Planifiez une visite guidée en appel vidéo (WhatsApp/Google Meet) et téléchargez le dossier foncier validé.
+          </p>
+          
+          <div class="space-y-3">
+            <button onclick="openBookingTour()" class="w-full py-3 border border-primary text-primary font-bold text-xs uppercase tracking-widest hover:bg-primary/5 transition-colors flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm">videocam</span>
+              <span data-i18n="schedule_video_tour">Planifier Visite Vidéo</span>
+            </button>
+            <button onclick="downloadLegalPack()" class="w-full py-3 terracotta-bg text-white font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm">
+              <span class="material-symbols-outlined text-sm">download</span>
+              <span data-i18n="download_legal_pack">Télécharger Dossier Foncier</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contact Agent Form -->
+        <div class="p-6 bg-surface-container-low border border-outline-variant/30 rounded-lg shadow-sm">
+          <h3 class="font-display text-lg text-on-surface mb-4" data-i18n="book_visit_btn">Demander une visite</h3>
+          <form class="space-y-4 font-body text-xs" id="contact-form" onsubmit="handleContactSubmit(event)">
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-bold mb-1.5" data-i18n="form_name">Nom Complet</label>
+              <input class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Votre nom" type="text" required/>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-bold mb-1.5" data-i18n="form_email">Email</label>
+              <input class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="votre@email.com" type="email" required/>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-bold mb-1.5" data-i18n="form_phone">Téléphone</label>
+              <input class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="+33 6 ..." type="tel"/>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-bold mb-1.5" data-i18n="form_message">Message</label>
+              <textarea class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none resize-none" placeholder="Je souhaite obtenir plus d'informations..." rows="4"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full py-3.5 terracotta-bg text-white font-bold uppercase tracking-widest hover:opacity-90 transition-opacity">
+              Contacter l'Agent
+            </button>
+          </form>
+          <p class="mt-4 text-center text-[10px] text-on-surface-variant/70 font-body" data-i18n="response_guarantee">Réponse garantie sous 24 heures.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Location Map -->
+    <section class="py-20 bg-surface-container-low/20 border-y border-outline-variant/30 px-margin-mobile md:px-margin-desktop">
+      <div class="max-w-container-max mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-baseline mb-8 gap-2">
+          <h2 class="font-display text-2xl text-on-surface">Emplacement du Bien</h2>
+          <p class="font-body text-sm text-on-surface-variant italic" id="detail-location-text">-</p>
+        </div>
+        <div class="rounded-lg overflow-hidden shadow-sm border border-outline-variant/40 relative">
+          <div id="property-map"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Similar Properties Panel -->
+    <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <h2 class="font-display text-2xl text-on-surface mb-10" data-i18n="similar_properties">Propriétés Similaires</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="similar-properties-grid">
+        <!-- Rendered in JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Virtual Tour simulator modal -->
+  <div id="tour-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col justify-between p-6">
+    <div class="flex justify-between items-center text-white z-10">
+      <h3 class="font-display text-lg" id="tour-title">Visite Virtuelle 360°</h3>
+      <button onclick="toggleTourModal(false)" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    
+    <!-- Panoramic image element (mocked) -->
+    <div class="absolute inset-0 flex items-center justify-center overflow-hidden">
+      <img id="tour-img" src="" class="w-full h-full object-cover select-none scale-105 pointer-events-none transition-transform duration-1000" />
+      <div class="absolute text-center bg-black/60 text-white rounded p-4 max-w-xs border border-white/10 backdrop-blur-sm">
+        <span class="material-symbols-outlined text-4xl animate-pulse text-brass">360</span>
+        <p class="text-xs mt-2 font-body">Faites glisser pour faire pivoter le panorama 3D (Simulé)</p>
+      </div>
+    </div>
+    
+    <!-- Dots switcher for different suites -->
+    <div class="flex justify-center gap-3 z-10">
+      <button class="px-3 py-1 bg-white/20 hover:bg-white/40 text-white text-xs rounded-full" onclick="changeTourSuite(0)">Patio</button>
+      <button class="px-3 py-1 bg-white/20 hover:bg-white/40 text-white text-xs rounded-full" onclick="changeTourSuite(1)">Suite Master</button>
+      <button class="px-3 py-1 bg-white/20 hover:bg-white/40 text-white text-xs rounded-full" onclick="changeTourSuite(2)">Terrasse</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full mt-auto bg-surface-container-low border-t border-outline-variant/40">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-gutter gap-gutter max-w-container-max mx-auto text-sm">
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a class="font-display text-2xl text-primary font-bold" href="index.html">Riad Elite</a>
+        <p class="text-on-surface-variant" data-i18n="footer_rights">© 2026 Riad Elite Marrakech. Tous droits réservés.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-on-surface-variant">
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_privacy">Politique de Confidentialité</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_terms">Mentions Légales</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="contact.html" data-i18n="footer_contact">Contact Us</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5" href="https://instagram.com" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Data & i18n Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    let currentProp;
+    let propMap;
+    let propMarker;
+
+    // Load property by id
+    function loadProperty() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || "riad-murmures";
+      
+      currentProp = window.PROPERTIES.find(p => p.id === id);
+      if (!currentProp) {
+        currentProp = window.PROPERTIES[0]; // fallback
+      }
+      
+      renderPropertyDetails();
+      initPropertyMap();
+      renderSimilar();
+    }
+
+    // Render property visual grids and details
+    function renderPropertyDetails() {
+      const lang = window.I18nState.lang;
+      const title = currentProp.title[lang] || currentProp.title.fr;
+      const category = currentProp.category[lang] || currentProp.category.fr;
+      const description = currentProp.description[lang] || currentProp.description.fr;
+      const status = currentProp.status[lang] || currentProp.status.fr;
+      const location = currentProp.locationName[lang] || currentProp.locationName.fr;
+      
+      // Meta headers
+      document.getElementById("meta-title").textContent = `${title} | Riad Elite Marrakech`;
+      document.getElementById("meta-desc").setAttribute("content", currentProp.shortDescription[lang]);
+      
+      // Dynamic Header items
+      document.getElementById("detail-category").textContent = category;
+      document.getElementById("detail-status").textContent = status;
+      document.getElementById("detail-heading").textContent = title;
+      document.getElementById("detail-description").innerHTML = description;
+      document.getElementById("detail-location-text").textContent = location;
+      
+      // Price calculation
+      document.getElementById("detail-price").textContent = window.formatPrice(currentProp.priceMAD) + (currentProp.type === 'rent' ? '/m' : '');
+      
+      // Spec bars
+      const specBar = document.getElementById("quick-specs");
+      specBar.innerHTML = `
+        <div class="flex items-center gap-2 whitespace-nowrap"><span class="material-symbols-outlined text-primary">bed</span><span class="font-bold text-xs uppercase tracking-widest">${currentProp.beds} Chambres</span></div>
+        <div class="flex items-center gap-2 whitespace-nowrap"><span class="material-symbols-outlined text-primary">bathtub</span><span class="font-bold text-xs uppercase tracking-widest">${currentProp.baths} Salles de Bain</span></div>
+        <div class="flex items-center gap-2 whitespace-nowrap"><span class="material-symbols-outlined text-primary">straighten</span><span class="font-bold text-xs uppercase tracking-widest">${currentProp.surface} m² Surface</span></div>
+      `;
+
+      // Gallery grid (Support 1, 2, or 3 images gracefully)
+      const gal = document.getElementById("gallery-container");
+      gal.innerHTML = "";
+      const imgs = currentProp.images;
+      
+      if (imgs.length >= 3) {
+        gal.innerHTML = `
+          <div class="md:col-span-8 relative overflow-hidden group rounded-lg">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${imgs[0]}" alt="${title}"/>
+            <div class="absolute inset-0 hero-gradient flex flex-col justify-end p-8 text-white">
+              <span class="text-xs uppercase font-bold tracking-widest text-brass mb-2" data-i18n="badge_exclusive">Exclusivité</span>
+              <h1 class="font-display text-3xl md:text-5xl leading-tight">${title}</h1>
+            </div>
+          </div>
+          <div class="md:col-span-4 grid grid-rows-2 gap-4">
+            <div class="relative overflow-hidden group rounded-lg">
+              <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${imgs[1]}" alt="Secondary view 1"/>
+            </div>
+            <div class="relative overflow-hidden group rounded-lg relative">
+              <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${imgs[2]}" alt="Secondary view 2"/>
+              <button onclick="toggleTourModal(true)" class="absolute inset-0 bg-black/40 hover:bg-black/50 transition-colors flex flex-col justify-center items-center text-white">
+                <span class="material-symbols-outlined text-4xl animate-pulse mb-2">360</span>
+                <span class="text-xs font-bold uppercase tracking-wider" data-i18n="virtual_tour_btn">Visite Virtuelle 360°</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (imgs.length === 2) {
+        gal.innerHTML = `
+          <div class="md:col-span-6 relative overflow-hidden group rounded-lg">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${imgs[0]}" alt="${title}"/>
+            <div class="absolute inset-0 hero-gradient flex flex-col justify-end p-8 text-white">
+              <span class="text-xs uppercase font-bold tracking-widest text-brass mb-2" data-i18n="badge_exclusive">Exclusivité</span>
+              <h1 class="font-display text-3xl md:text-5xl leading-tight">${title}</h1>
+            </div>
+          </div>
+          <div class="md:col-span-6 relative overflow-hidden group rounded-lg">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${imgs[1]}" alt="Secondary view"/>
+            <button onclick="toggleTourModal(true)" class="absolute bottom-6 right-6 w-auto px-6 py-3 bg-white text-on-surface hover:text-primary rounded-full shadow-lg font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+              <span class="material-symbols-outlined text-base">360</span>
+              <span data-i18n="virtual_tour_btn">Visite Virtuelle 360°</span>
+            </button>
+          </div>
+        `;
+      } else {
+        // 1 image fallback
+        gal.innerHTML = `
+          <div class="md:col-span-12 relative overflow-hidden group rounded-lg">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${imgs[0]}" alt="${title}"/>
+            <div class="absolute inset-0 hero-gradient flex flex-col justify-end p-8 text-white">
+              <span class="text-xs uppercase font-bold tracking-widest text-brass mb-2" data-i18n="badge_exclusive">Exclusivité</span>
+              <h1 class="font-display text-3xl md:text-5xl leading-tight">${title}</h1>
+            </div>
+            <button onclick="toggleTourModal(true)" class="absolute bottom-6 right-6 bg-white text-on-surface hover:text-primary rounded-full shadow-lg px-6 py-3 font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+              <span class="material-symbols-outlined text-base">360</span>
+              <span data-i18n="virtual_tour_btn">Visite Virtuelle 360°</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // Amenities mapping
+      const amenContainer = document.getElementById("detail-amenities");
+      amenContainer.innerHTML = "";
+      currentProp.amenities.forEach(am => {
+        const amName = am.name[lang] || am.name.fr;
+        
+        const div = document.createElement("div");
+        div.className = "flex items-center gap-3 py-3 border-b border-outline-variant/30";
+        div.innerHTML = `
+          <span class="material-symbols-outlined text-primary">${am.icon}</span>
+          <span class="font-body text-sm text-on-surface-variant">${amName}</span>
+        `;
+        amenContainer.appendChild(div);
+      });
+    }
+
+    // Leaflet Location map for properties
+    function initPropertyMap() {
+      if (!currentProp.coordinates) return;
+
+      if (propMap) {
+        propMap.remove();
+      }
+
+      propMap = L.map('property-map', {
+        zoomControl: false,
+        attributionControl: false
+      }).setView(currentProp.coordinates, 14);
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 18
+      }).addTo(propMap);
+
+      // Custom marker icon
+      const customMarker = L.divIcon({
+        className: 'custom-pin-parent',
+        html: `<div class="w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg animate-ping absolute"></div><div class="w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg relative"></div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+      propMarker = L.marker(currentProp.coordinates, { icon: customMarker }).addTo(propMap);
+    }
+
+    // Render 3 similar listings at the bottom
+    function renderSimilar() {
+      const grid = document.getElementById("similar-properties-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const currentLang = window.I18nState.lang;
+      
+      // Filter out current, slice 3
+      const similar = window.PROPERTIES.filter(p => p.id !== currentProp.id).slice(0, 3);
+
+      similar.forEach(item => {
+        const title = item.title[currentLang] || item.title.fr;
+        const category = item.category[currentLang] || item.category.fr;
+        const formattedPrice = window.formatPrice(item.priceMAD);
+        
+        const card = document.createElement("a");
+        card.href = `property.html?id=${item.id}`;
+        card.className = "group cursor-pointer block";
+        
+        card.innerHTML = `
+          <div class="overflow-hidden mb-4 aspect-[4/5] relative rounded-lg border border-outline-variant/20 shadow-sm group-hover:shadow-md transition-shadow">
+            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${item.images[0]}" alt="${title}"/>
+          </div>
+          <p class="text-[10px] uppercase font-bold tracking-widest text-primary mb-1">${category}</p>
+          <h4 class="font-display text-lg mb-2 text-on-surface font-semibold truncate">${title}</h4>
+          <p class="font-body text-sm font-semibold text-on-surface-variant">${formattedPrice}${item.type === 'rent' ? '/m' : ''}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Contact Form Action
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = '✓ Message Envoyé';
+      btn.classList.add('opacity-70');
+      btn.disabled = true;
+      alert("Votre message a bien été envoyé ! Nos agents vous contacteront sous 24h.");
+    }
+
+    // Distance Buyer Tour popup simulator
+    function openBookingTour() {
+      const date = prompt("Veuillez saisir une date et heure souhaitée pour la visite vidéo (ex: 15/06/2026 à 14:00) :");
+      if (date) {
+        alert(`Demande reçue ! Une invitation Google Meet vous sera envoyée pour le ${date}.`);
+      }
+    }
+
+    function downloadLegalPack() {
+      alert("Préparation du dossier juridique complet (Titre foncier certifié, plan cadastral de superficie, historique de propriété)...");
+      
+      // Generate a mock download
+      const content = `DOSSIER JURIDIQUE DE PROPRIETE - RIAD ELITE MARRAKECH\n\nBien : ${currentProp.title.fr}\nReference : REF-${currentProp.id.toUpperCase()}\nStatus : ${currentProp.status.fr}\nProprietaire : Certifie verified\nEligibility Acquisition Etranger : Oui (100% legal)\n\nFichier valide par Notaire Associes de Marrakech.`;
+      
+      const blob = new Blob([content], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `dossier_juridique_${currentProp.id}.txt`;
+      link.click();
+    }
+
+    // Virtual Tour Modal
+    function toggleTourModal(show) {
+      const modal = document.getElementById("tour-modal");
+      const img = document.getElementById("tour-img");
+      const title = document.getElementById("tour-title");
+      
+      if (show) {
+        modal.classList.remove("hidden");
+        // Load first image as patio panoramic mock
+        img.src = currentProp.images[0];
+        title.textContent = `${currentProp.title[window.I18nState.lang] || currentProp.title.fr} - 360° Panoramic View`;
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function changeTourSuite(index) {
+      const img = document.getElementById("tour-img");
+      const nextImg = currentProp.images[index % currentProp.images.length];
+      
+      // Fade/slide transition effect simulator
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = nextImg;
+        img.style.opacity = 1;
+      }, 300);
+    }
+
+    // Translation listener
+    window.addEventListener("riad_elite_i18n_changed", () => {
+      renderPropertyDetails();
+      renderSimilar();
+    });
+
+    // Run on startup
+    window.addEventListener("DOMContentLoaded", () => {
+      loadProperty();
+    });
+  </script>
+</body>
+</html>

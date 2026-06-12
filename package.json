@@ -1,0 +1,11 @@
+{
+  "name": "riad-elite",
+  "version": "1.0.0",
+  "description": "Riad Elite Real Estate Agency Marrakech",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve ."
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

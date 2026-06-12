@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title data-i18n="search_title">Rechercher un Bien à Marrakech | Riad Elite</title>
+  
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#884b3a", // Terracotta
+            "secondary": "#735c00",
+            "brass": "#e9c349", // Laiton/Gold
+            "background": "#fcf9f8",
+            "surface-container-low": "#f6f3f2",
+            "surface-container-high": "#eae7e7",
+            "on-surface": "#1c1b1b",
+            "on-surface-variant": "#53433f",
+            "outline-variant": "#d8c2bc",
+            "primary-container": "#a66351",
+            "on-primary-container": "#fffbff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "unit": "8px",
+            "container-max": "1440px",
+            "margin-mobile": "20px"
+          },
+          fontFamily: {
+            "display": ["Libre Caslon Text", "serif"],
+            "body": ["Manrope", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fcf9f8; color: #1c1b1b; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Map Marker styling */
+    .custom-price-marker {
+      background-color: #884b3a;
+      color: white;
+      border: 1px solid #e9c349;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      text-align: center;
+    }
+    .custom-price-marker:hover {
+      background-color: #745c00;
+      border-color: #ffffff;
+      transform: scale(1.05);
+      transition: transform 0.15s ease-in-out;
+    }
+    /* Set Map Height */
+    #map { height: 100%; width: 100%; min-height: 350px; }
+  </style>
+</head>
+<body class="font-body text-base antialiased flex flex-col min-h-screen">
+
+  <!-- Header Section -->
+  <header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max mx-auto">
+      <div class="flex items-center gap-8">
+        <a class="font-display text-3xl font-bold text-primary tracking-tight" href="index.html">Riad Elite</a>
+        <nav class="hidden md:flex gap-8 items-center">
+          <a class="font-body text-sm uppercase tracking-wider text-primary border-b border-primary pb-1 cursor-pointer" href="search.html" data-i18n="nav_listings">Listings</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="about.html" data-i18n="nav_about">About</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="contact.html" data-i18n="nav_contact">Contact</a>
+        </nav>
+      </div>
+      
+      <!-- Selectors -->
+      <div class="flex items-center gap-6 text-sm uppercase tracking-wider">
+        <!-- Language Switcher -->
+        <div class="flex gap-2">
+          <span class="cursor-pointer font-bold select-none text-primary" data-lang-select="fr">FR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="en">EN</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="ar">AR</span>
+        </div>
+        <!-- Currency Switcher -->
+        <div class="flex gap-2 font-bold border-l border-outline-variant/30 pl-4 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-4">
+          <span class="cursor-pointer select-none text-primary" data-currency-select="MAD">MAD</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="EUR">EUR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="USD">USD</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile View Toggle Bar -->
+  <div class="fixed top-16 w-full z-40 bg-white border-b border-outline-variant/30 flex md:hidden">
+    <button onclick="toggleMobilePane('list')" id="btn-pane-list" class="w-1/2 py-3 text-center text-xs font-bold uppercase tracking-wider text-primary border-b-2 border-primary">
+      Listings
+    </button>
+    <button onclick="toggleMobilePane('map')" id="btn-pane-map" class="w-1/2 py-3 text-center text-xs font-bold uppercase tracking-wider text-on-surface-variant">
+      Map
+    </button>
+  </div>
+
+  <!-- Search Grid -->
+  <main class="flex-grow pt-16 md:pt-16 flex flex-col md:flex-row h-[calc(100vh-4rem)] overflow-hidden">
+    
+    <!-- Left Pane: Filters & Listings -->
+    <div id="pane-listings" class="w-full md:w-7/12 lg:w-8/12 p-6 overflow-y-auto flex flex-col pt-12 md:pt-6 h-full">
+      <!-- Advanced Filter Form -->
+      <section class="bg-surface-container-low border border-outline-variant/30 p-5 rounded-lg mb-6 shadow-sm">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <!-- Buy/Rent selector -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-1" data-i18n="search_tab_buy">Type</label>
+            <select id="filter-type" onchange="applyFilters()" class="w-full text-sm bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-1.5">
+              <option value="sale" data-i18n="search_tab_buy">Acheter</option>
+              <option value="rent" data-i18n="search_tab_rent">Louer</option>
+            </select>
+          </div>
+          <!-- Category -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-1" data-i18n="filter_category">Catégorie</label>
+            <select id="filter-category" onchange="applyFilters()" class="w-full text-sm bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-1.5">
+              <option value="" data-i18n="filter_category">Toutes</option>
+              <option value="riad">Riad</option>
+              <option value="villa">Villa</option>
+              <option value="appartement">Appartement</option>
+            </select>
+          </div>
+          <!-- Neighborhood -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-1" data-i18n="filter_sector">Quartier</label>
+            <select id="filter-sector" onchange="applyFilters()" class="w-full text-sm bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-1.5">
+              <option value="" data-i18n="filter_sector">Tous</option>
+              <option value="medina">Médina</option>
+              <option value="palmeraie">Palmeraie</option>
+              <option value="gueliz">Guéliz</option>
+              <option value="ourika">Route de l'Ourika</option>
+            </select>
+          </div>
+          <!-- Price Input -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-1" data-i18n="filter_budget">Budget Max</label>
+            <input type="number" id="filter-budget" oninput="applyFilters()" class="w-full text-sm bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-1.5" placeholder="MAD" />
+          </div>
+          <!-- Rooms Input -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-1" data-i18n="filter_rooms">Pièces Min</label>
+            <select id="filter-rooms" onchange="applyFilters()" class="w-full text-sm bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-1.5">
+              <option value="">1+</option>
+              <option value="2">2+</option>
+              <option value="4">4+</option>
+              <option value="6">6+</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sorting & Info Bar -->
+      <section class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4 border-b border-outline-variant/20 pb-4">
+        <div>
+          <span class="text-sm font-bold text-primary font-display" id="results-count">0</span>
+          <span class="text-sm text-on-surface-variant font-body" data-i18n="results_found">biens trouvés</span>
+        </div>
+        <div class="flex items-center gap-4 w-full sm:w-auto">
+          <!-- Create alert button -->
+          <button onclick="toggleAlertModal(true)" class="flex items-center gap-2 border border-primary px-3 py-1.5 text-xs text-primary font-bold uppercase tracking-wider hover:bg-primary/5 transition-all">
+            <span class="material-symbols-outlined text-sm">notifications</span>
+            <span data-i18n="save_search_btn">Créer une Alerte</span>
+          </button>
+          
+          <div class="flex items-center gap-2 flex-grow sm:flex-grow-0 justify-end">
+            <span class="text-xs uppercase font-bold text-on-surface-variant" data-i18n="sort_label">Trier par</span>
+            <select id="sort-select" onchange="applyFilters()" class="text-xs font-bold bg-transparent border border-outline-variant/60 rounded px-2 py-1.5 focus:ring-0 focus:border-primary">
+              <option value="price_asc" data-i18n="sort_price_asc">Prix : Croissant</option>
+              <option value="price_desc" data-i18n="sort_price_desc">Prix : Décroissant</option>
+              <option value="surface_desc" data-i18n="sort_surface_desc">Surface : Décroissante</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Listings Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-grow" id="listings-container">
+        <!-- Listings will load dynamically -->
+      </div>
+    </div>
+    
+    <!-- Right Pane: Leaflet Map -->
+    <div id="pane-map" class="hidden md:block w-full md:w-5/12 lg:w-4/12 border-l border-outline-variant/30 h-full relative">
+      <div id="map"></div>
+    </div>
+
+  </main>
+
+  <!-- Save Search Alert Modal -->
+  <div id="alert-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-center items-center p-margin-mobile">
+    <div class="bg-white rounded-lg p-8 w-full max-w-md shadow-2xl relative border border-outline-variant/20">
+      <button onclick="toggleAlertModal(false)" class="absolute top-4 right-4 text-on-surface hover:text-primary">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      
+      <h3 class="font-display text-2xl text-primary font-bold mb-4" data-i18n="alert_modal_title">Créer une alerte email</h3>
+      <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">
+        Vous recevrez de nouvelles annonces correspondant précisément à vos critères de recherche en exclusivité par email.
+      </p>
+      
+      <form id="alert-form" onsubmit="handleAlertSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold mb-2" data-i18n="form_name">Nom Complet</label>
+          <input type="text" class="w-full border border-outline-variant/50 rounded py-2 px-3 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" required />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold mb-2" data-i18n="form_email">Adresse Email</label>
+          <input type="email" class="w-full border border-outline-variant/50 rounded py-2 px-3 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" required />
+        </div>
+        <button type="submit" class="w-full py-3 terracotta-bg text-white font-bold uppercase tracking-wider text-xs hover:opacity-95 transition-opacity" data-i18n="form_submit">
+          Créer l'alerte
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared Data & i18n Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    // Initialize Leaflet Map
+    let map;
+    let markersLayer = L.layerGroup();
+    
+    function initMap() {
+      // Coordinates of Marrakech Center
+      map = L.map('map', {
+        zoomControl: false,
+        attributionControl: false
+      }).setView([31.6295, -7.9811], 12);
+
+      // Light minimalist map tileset from CartoDB
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19
+      }).addTo(map);
+      
+      // Control zoom position
+      L.control.zoom({ position: 'bottomright' }).addTo(map);
+      
+      markersLayer.addTo(map);
+    }
+
+    // Toggle Pane on Mobile
+    function toggleMobilePane(pane) {
+      const pList = document.getElementById("pane-listings");
+      const pMap = document.getElementById("pane-map");
+      const bList = document.getElementById("btn-pane-list");
+      const bMap = document.getElementById("btn-pane-map");
+      
+      if (pane === "list") {
+        pList.classList.remove("hidden");
+        pMap.classList.add("hidden", "md:block");
+        bList.className = "w-1/2 py-3 text-center text-xs font-bold uppercase tracking-wider text-primary border-b-2 border-primary";
+        bMap.className = "w-1/2 py-3 text-center text-xs font-bold uppercase tracking-wider text-on-surface-variant";
+      } else {
+        pList.classList.add("hidden");
+        pMap.classList.remove("hidden", "md:block");
+        bList.className = "w-1/2 py-3 text-center text-xs font-bold uppercase tracking-wider text-on-surface-variant";
+        bMap.className = "w-1/2 py-3 text-center text-xs font-bold uppercase tracking-wider text-primary border-b-2 border-primary";
+        // Recalculate leaflet map size
+        setTimeout(() => { map.invalidateSize(); }, 100);
+      }
+    }
+
+    // Modal Control
+    function toggleAlertModal(show) {
+      const modal = document.getElementById("alert-modal");
+      if (show) {
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function handleAlertSubmit(e) {
+      e.preventDefault();
+      alert("Alerte créée avec succès !");
+      toggleAlertModal(false);
+    }
+
+    // Filter Logic
+    function applyFilters() {
+      const type = document.getElementById("filter-type").value;
+      const category = document.getElementById("filter-category").value;
+      const sector = document.getElementById("filter-sector").value;
+      const maxBudget = parseInt(document.getElementById("filter-budget").value);
+      const minRooms = parseInt(document.getElementById("filter-rooms").value);
+      const sortBy = document.getElementById("sort-select").value;
+
+      let filtered = window.PROPERTIES.filter(item => {
+        // Type filter
+        if (item.type !== type) return false;
+        
+        // Category filter
+        if (category && !item.category.fr.toLowerCase().includes(category)) return false;
+        
+        // Sector filter
+        if (sector && !item.locationName.fr.toLowerCase().includes(sector)) return false;
+        
+        // Budget max filter (takes care of convertibles if comparing in MAD)
+        if (maxBudget) {
+          const budgetInMAD = maxBudget / window.EXCHANGE_RATES[window.I18nState.currency];
+          if (item.priceMAD > budgetInMAD) return false;
+        }
+
+        // Rooms filter
+        if (minRooms && item.beds < minRooms) return false;
+
+        return true;
+      });
+
+      // Sorting
+      if (sortBy === "price_asc") {
+        filtered.sort((a, b) => a.priceMAD - b.priceMAD);
+      } else if (sortBy === "price_desc") {
+        filtered.sort((a, b) => b.priceMAD - a.priceMAD);
+      } else if (sortBy === "surface_desc") {
+        filtered.sort((a, b) => b.surface - a.surface);
+      }
+
+      renderListings(filtered);
+      updateMapMarkers(filtered);
+    }
+
+    // Render cards list
+    function renderListings(items) {
+      const container = document.getElementById("listings-container");
+      const countEl = document.getElementById("results-count");
+      
+      container.innerHTML = "";
+      countEl.textContent = items.length;
+      
+      const currentLang = window.I18nState.lang;
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-2 py-20 text-center text-on-surface-variant/80">
+            <span class="material-symbols-outlined text-5xl mb-4">search_off</span>
+            <p class="font-body text-base">Aucun bien ne correspond à vos critères de recherche.</p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach(item => {
+        const title = item.title[currentLang] || item.title.fr;
+        const category = item.category[currentLang] || item.category.fr;
+        const location = item.locationName[currentLang] || item.locationName.fr;
+        const formattedPrice = window.formatPrice(item.priceMAD);
+        
+        const card = document.createElement("div");
+        card.className = "group bg-white rounded-lg overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col";
+        
+        card.innerHTML = `
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="${item.images[0]}" alt="${title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 flex flex-col gap-2">
+              <span class="text-[10px] uppercase font-bold tracking-widest bg-white/90 text-primary px-3 py-1 rounded-full border border-outline-variant/40 shadow-sm">${category}</span>
+              ${item.foreignerEligible ? `<span class="text-[10px] uppercase font-bold tracking-widest terracotta-bg text-white px-3 py-1 rounded-full shadow-sm" data-i18n="badge_verified">${TRANSLATIONS.badge_verified[currentLang]}</span>` : ""}
+            </div>
+          </div>
+          <div class="p-5 flex-grow flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] uppercase font-bold tracking-widest text-primary block mb-1">${location}</span>
+              <h3 class="font-display text-lg mb-2 text-on-surface font-semibold line-clamp-1">${title}</h3>
+              <p class="text-xs text-on-surface-variant font-body leading-relaxed mb-4 line-clamp-2">${item.shortDescription[currentLang]}</p>
+            </div>
+            <div>
+              <div class="flex items-center gap-4 border-t border-outline-variant/20 pt-3 mb-3 text-on-surface-variant text-xs">
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bed</span><span>${item.beds}</span></div>
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bathtub</span><span>${item.baths}</span></div>
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">straighten</span><span>${item.surface} m²</span></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-display text-base text-primary font-bold">${formattedPrice}${item.type === 'rent' ? '/m' : ''}</span>
+                <a href="property.html?id=${item.id}" class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors">
+                  <span data-i18n="view_details">${TRANSLATIONS.view_details[currentLang]}</span>
+                  <span class="material-symbols-outlined text-sm direction-icon">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Draw Map Markers
+    function updateMapMarkers(items) {
+      if (!map) return;
+      
+      markersLayer.clearLayers();
+      if (items.length === 0) return;
+      
+      const bounds = [];
+      const currentLang = window.I18nState.lang;
+
+      items.forEach(item => {
+        if (!item.coordinates) return;
+        
+        const priceText = window.formatPrice(item.priceMAD);
+        const title = item.title[currentLang] || item.title.fr;
+
+        // Custom div icon containing price label
+        const priceIcon = L.divIcon({
+          className: 'custom-price-marker-parent',
+          html: `<div class="custom-price-marker">${priceText}</div>`,
+          iconSize: [60, 24],
+          iconAnchor: [30, 12]
+        });
+
+        // Add marker
+        const marker = L.marker(item.coordinates, { icon: priceIcon });
+        
+        // Popup preview
+        const popupContent = `
+          <div class="w-48 text-on-surface font-body p-1">
+            <a href="property.html?id=${item.id}" class="block">
+              <img src="${item.images[0]}" class="w-full h-24 object-cover rounded mb-2" />
+              <h4 class="font-display font-bold text-xs line-clamp-1 mb-1">${title}</h4>
+              <p class="text-[10px] text-primary font-bold font-display">${priceText}</p>
+            </a>
+          </div>
+        `;
+        marker.bindPopup(popupContent, { closeButton: false });
+        markersLayer.addLayer(marker);
+        
+        bounds.push(item.coordinates);
+      });
+      
+      // Auto pan to fit markers
+      if (bounds.length > 0) {
+        map.fitBounds(bounds, { padding: [40, 40] });
+      }
+    }
+
+    // Read URL Parameters on initial load
+    function loadUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const type = params.get("type");
+      const category = params.get("category");
+      const sector = params.get("sector");
+      const budget = params.get("budget");
+
+      if (type) document.getElementById("filter-type").value = type;
+      if (category) document.getElementById("filter-category").value = category;
+      if (sector) document.getElementById("filter-sector").value = sector;
+      if (budget) document.getElementById("filter-budget").value = budget;
+    }
+
+    // Listeners & triggers
+    window.addEventListener("riad_elite_i18n_changed", () => {
+      applyFilters();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initMap();
+      loadUrlParams();
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

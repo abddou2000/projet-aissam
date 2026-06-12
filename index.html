@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title data-i18n="hero_title">Immobilier d'Exception à Marrakech | Riad Elite</title>
+  <meta name="description" content="Découvrez notre sélection exclusive de riads historiques, villas de luxe et appartements de prestige à Marrakech. Accompagnement juridique pour étrangers."/>
+  
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#884b3a", // Terracotta
+            "secondary": "#735c00",
+            "brass": "#e9c349", // Laiton/Gold
+            "background": "#fcf9f8", // Warm white
+            "surface-container-low": "#f6f3f2",
+            "surface-container-high": "#eae7e7",
+            "on-surface": "#1c1b1b",
+            "on-surface-variant": "#53433f",
+            "outline-variant": "#d8c2bc",
+            "primary-container": "#a66351",
+            "on-primary-container": "#fffbff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "unit": "8px",
+            "container-max": "1440px",
+            "margin-mobile": "20px"
+          },
+          fontFamily: {
+            "display": ["Libre Caslon Text", "serif"],
+            "body": ["Manrope", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fcf9f8; color: #1c1b1b; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .brass-border { border: 1px solid #e9c349; }
+    .terracotta-bg { background-color: #884b3a; }
+    .hero-gradient { background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.65) 100%); }
+    /* RTL Adjustments */
+    .rtl-mode .direction-icon { transform: scaleX(-1); }
+  </style>
+</head>
+<body class="font-body text-base antialiased flex flex-col min-h-screen">
+
+  <!-- Header Section -->
+  <header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max mx-auto">
+      <div class="flex items-center gap-8">
+        <a class="font-display text-3xl font-bold text-primary tracking-tight" href="index.html">Riad Elite</a>
+        <nav class="hidden md:flex gap-8 items-center">
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="search.html" data-i18n="nav_listings">Listings</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="about.html" data-i18n="nav_about">About</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="contact.html" data-i18n="nav_contact">Contact</a>
+        </nav>
+      </div>
+      
+      <!-- Selectors -->
+      <div class="flex items-center gap-6 text-sm uppercase tracking-wider">
+        <!-- Language Switcher -->
+        <div class="flex gap-2">
+          <span class="cursor-pointer font-bold select-none text-primary" data-lang-select="fr">FR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="en">EN</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="ar">AR</span>
+        </div>
+        <!-- Currency Switcher -->
+        <div class="flex gap-2 font-bold border-l border-outline-variant/30 pl-4 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-4">
+          <span class="cursor-pointer select-none text-primary" data-currency-select="MAD">MAD</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="EUR">EUR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="USD">USD</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow pt-16">
+    
+    <!-- Hero Gallery with Search Panel -->
+    <section class="relative h-[650px] md:h-[750px] overflow-hidden">
+      <!-- Background images slider -->
+      <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out" id="hero-slider" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPwLNIeP-btd-hLfYEzQgi8fm-UOgt4eURpLZl_9PtTdTpefKW1Zi6QVtxMEBI6zu2WCDpqMiBWO6VjMd7VfeDmoXpJTRVnxH6BDlpSBX_Ryf0xlRntGb0k-qkm8GQ4iPo3qIyInKF9MX3ANmK7uNAFGYpEOHCJLW0F9A5RIk4sKHQtpzt_Elv41PtFhFy8soLX82b03mc8y4CEzbaKQGVAa6bT1V3Hd8EBfL9u3BK6lrtUxJGI9fpkOpcvXe3JOzUc6sgWyEi3spS');"></div>
+      <div class="absolute inset-0 hero-gradient"></div>
+      
+      <!-- Content Container -->
+      <div class="absolute inset-0 flex flex-col justify-center items-center px-margin-mobile text-center text-white max-w-5xl mx-auto z-10">
+        <h1 class="font-display text-4xl md:text-6xl mb-4 leading-tight tracking-tight drop-shadow-md" data-i18n="hero_title">Immobilier d'Exception à Marrakech</h1>
+        <p class="font-body text-lg md:text-xl mb-12 opacity-90 max-w-2xl" data-i18n="hero_subtitle">Riads Historiques, Villas de Prestige et Appartements Exclusifs</p>
+        
+        <!-- Search Engine Box -->
+        <div class="w-full bg-white/95 backdrop-blur-md text-on-surface p-6 md:p-8 rounded-lg shadow-xl max-w-4xl border border-outline-variant/20">
+          <!-- Transaction Tabs -->
+          <div class="flex gap-4 mb-6 border-b border-outline-variant/30 pb-3">
+            <button class="font-bold uppercase tracking-wider text-primary border-b-2 border-primary pb-2 px-4 transition-all" id="tab-buy" onclick="setSearchType('sale')">
+              <span data-i18n="search_tab_buy">Acheter</span>
+            </button>
+            <button class="font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary pb-2 px-4 transition-all" id="tab-rent" onclick="setSearchType('rent')">
+              <span data-i18n="search_tab_rent">Louer</span>
+            </button>
+          </div>
+          
+          <!-- Filter Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-on-surface-variant mb-2 text-left" data-i18n="filter_category">Catégorie</label>
+              <select id="search-category" class="w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary">
+                <option value="" data-i18n="filter_category">Toutes</option>
+                <option value="riad">Riad</option>
+                <option value="villa">Villa</option>
+                <option value="appartement">Appartement</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-on-surface-variant mb-2 text-left" data-i18n="filter_sector">Quartier</label>
+              <select id="search-sector" class="w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary">
+                <option value="" data-i18n="filter_sector">Tous</option>
+                <option value="medina">Médina</option>
+                <option value="palmeraie">Palmeraie</option>
+                <option value="gueliz">Guéliz</option>
+                <option value="ourika">Route de l'Ourika</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-on-surface-variant mb-2 text-left" data-i18n="filter_budget">Budget Max</label>
+              <input type="number" id="search-budget" class="w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 focus:border-primary" placeholder="MAD" />
+            </div>
+            <div class="flex items-end">
+              <button onclick="triggerSearch()" class="w-full py-3 terracotta-bg hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-xs transition-colors shadow-md flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-sm">search</span>
+                <span data-i18n="search_btn">Rechercher</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Statistics -->
+    <section class="bg-surface-container-low border-b border-outline-variant/20 py-12 px-margin-mobile">
+      <div class="max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <h3 class="font-display text-4xl text-primary font-bold mb-1">50M+</h3>
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold" data-i18n="stats_volume">Volume Transactions (MAD)</p>
+        </div>
+        <div>
+          <h3 class="font-display text-4xl text-primary font-bold mb-1">98%</h3>
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold" data-i18n="stats_satisfied">Clients Satisfaits</p>
+        </div>
+        <div>
+          <h3 class="font-display text-4xl text-primary font-bold mb-1">4.9 / 5</h3>
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold" data-i18n="stats_rating">Note Google Reviews</p>
+        </div>
+        <div>
+          <h3 class="font-display text-4xl text-primary font-bold mb-1">100%</h3>
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold" data-i18n="badge_verified">Biens Titrés</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Listings Grid -->
+    <section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl md:text-4xl text-on-surface mb-3" data-i18n="featured_title">Propriétés en Vedette</h2>
+        <div class="w-16 h-0.5 bg-brass mx-auto mb-4"></div>
+        <p class="text-on-surface-variant font-body" data-i18n="featured_subtitle">Une sélection rigoureuse de nos plus beaux biens</p>
+      </div>
+      
+      <!-- Dynamic Container -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="featured-listings-grid">
+        <!-- Rendered dynamically via javascript -->
+      </div>
+    </section>
+
+    <!-- Interactive Neighborhood Explorer -->
+    <section class="py-24 bg-surface-container-low/40 border-y border-outline-variant/30 px-margin-mobile md:px-margin-desktop">
+      <div class="max-w-container-max mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="font-display text-3xl md:text-4xl text-on-surface mb-3" data-i18n="neighborhoods_title">Découvrez nos Quartiers</h2>
+          <div class="w-16 h-0.5 bg-brass mx-auto mb-4"></div>
+          <p class="text-on-surface-variant font-body" data-i18n="neighborhoods_subtitle">Vivre au cœur de l'histoire ou dans le calme de la palmeraie</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <!-- Medina -->
+          <a href="search.html?sector=medina" class="group relative h-[380px] overflow-hidden rounded-lg shadow-md block">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPwLNIeP-btd-hLfYEzQgi8fm-UOgt4eURpLZl_9PtTdTpefKW1Zi6QVtxMEBI6zu2WCDpqMiBWO6VjMd7VfeDmoXpJTRVnxH6BDlpSBX_Ryf0xlRntGb0k-qkm8GQ4iPo3qIyInKF9MX3ANmK7uNAFGYpEOHCJLW0F9A5RIk4sKHQtpzt_Elv41PtFhFy8soLX82b03mc8y4CEzbaKQGVAa6bT1V3Hd8EBfL9u3BK6lrtUxJGI9fpkOpcvXe3JOzUc6sgWyEi3spS" alt="Médina" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+              <h3 class="font-display text-2xl font-bold mb-2">Médina</h3>
+              <p class="text-xs opacity-90 line-clamp-2" data-i18n="sector_medina_desc">Le charme authentique des ruelles historiques et des riads séculaires.</p>
+            </div>
+          </a>
+
+          <!-- Palmeraie -->
+          <a href="search.html?sector=palmeraie" class="group relative h-[380px] overflow-hidden rounded-lg shadow-md block">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaMggQuQhIPXtYu8PkoZWKir2-ycaRlC5M2jZ0nfYt34YXby6xhxYZFVg2YhYsVKeCm26a_eChT3U2mIzW7lHVHSmaWmU2NHdtcBd-UIrGktNGgrjEKJLFH_-fTUFJvNIycOVJv2VecD5x4jusTn31SxeTTcKcpcfTiU02Jn4NPy7YMZUvBFjTXgDsZcabCqJU2mD9HLn8fgB6KZSHcGuIOn89wyTc9JDLzz5TRZyurWCJ-PimiVjOtYPFkxiQ-gMKLEwl5rLpb8G7" alt="Palmeraie" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+              <h3 class="font-display text-2xl font-bold mb-2">Palmeraie</h3>
+              <p class="text-xs opacity-90 line-clamp-2" data-i18n="sector_palmeraie_desc">L'exclusivité des villas de prestige nichées dans une oasis paisible.</p>
+            </div>
+          </a>
+
+          <!-- Gueliz -->
+          <a href="search.html?sector=gueliz" class="group relative h-[380px] overflow-hidden rounded-lg shadow-md block">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750" alt="Guéliz" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+              <h3 class="font-display text-2xl font-bold mb-2">Guéliz</h3>
+              <p class="text-xs opacity-90 line-clamp-2" data-i18n="sector_gueliz_desc">Le Marrakech moderne avec ses boutiques, galeries et restaurants branchés.</p>
+            </div>
+          </a>
+
+          <!-- Ourika -->
+          <a href="search.html?sector=ourika" class="group relative h-[380px] overflow-hidden rounded-lg shadow-md block">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811" alt="Route de l'Ourika" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
+              <h3 class="font-display text-2xl font-bold mb-2">Ourika</h3>
+              <p class="text-xs opacity-90 line-clamp-2" data-i18n="sector_ourika_desc">Tranquillité absolue et vues spectaculaires sur les cimes de l'Atlas.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foreign Buyer Guide highlights -->
+    <section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      <div class="lg:col-span-5">
+        <span class="text-xs uppercase font-bold tracking-widest text-primary mb-3 block" data-i18n="nav_about">L'Agence</span>
+        <h2 class="font-display text-3xl md:text-4xl mb-6 text-on-surface leading-snug" data-i18n="guide_title">Guide de l'Acquéreur Étranger</h2>
+        <p class="text-on-surface-variant mb-8 leading-relaxed font-body" data-i18n="guide_subtitle">Comment acheter en toute sécurité à Marrakech</p>
+        <a href="about.html" class="inline-flex items-center gap-2 border-b-2 border-primary pb-1 font-bold text-primary hover:text-primary-container hover:border-primary-container transition-all">
+          <span data-i18n="view_details">En Savoir Plus</span>
+          <span class="material-symbols-outlined text-sm direction-icon">arrow_forward</span>
+        </a>
+      </div>
+      
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="p-6 bg-surface-container-low border border-outline-variant/30 rounded-lg shadow-sm">
+          <span class="material-symbols-outlined text-4xl text-primary mb-4">gavel</span>
+          <h4 class="font-bold text-base mb-2 font-display" data-i18n="guide_step1_title">1. Vérification Juridique</h4>
+          <p class="text-xs text-on-surface-variant font-body leading-relaxed" data-i18n="guide_step1_desc">Chaque bien proposé par Riad Elite dispose d'un titre foncier vérifié.</p>
+        </div>
+        <div class="p-6 bg-surface-container-low border border-outline-variant/30 rounded-lg shadow-sm">
+          <span class="material-symbols-outlined text-4xl text-primary mb-4">payments</span>
+          <h4 class="font-bold text-base mb-2 font-display" data-i18n="guide_step2_title">2. Compte Séquestre</h4>
+          <p class="text-xs text-on-surface-variant font-body leading-relaxed" data-i18n="guide_step2_desc">Les fonds sont sécurisés sur un compte séquestre notarié obligatoire.</p>
+        </div>
+        <div class="p-6 bg-surface-container-low border border-outline-variant/30 rounded-lg shadow-sm">
+          <span class="material-symbols-outlined text-4xl text-primary mb-4">flight_takeoff</span>
+          <h4 class="font-bold text-base mb-2 font-display" data-i18n="guide_step3_title">3. Rapatriement Garanti</h4>
+          <p class="text-xs text-on-surface-variant font-body leading-relaxed" data-i18n="guide_step3_desc">La convertibilité et le rapatriement des capitaux sont garantis par l'Office des Changes.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full mt-auto bg-surface-container-low border-t border-outline-variant/40">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-gutter gap-gutter max-w-container-max mx-auto text-sm">
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a class="font-display text-2xl text-primary font-bold" href="index.html">Riad Elite</a>
+        <p class="text-on-surface-variant" data-i18n="footer_rights">© 2026 Riad Elite Marrakech. Tous droits réservés.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-on-surface-variant">
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_privacy">Politique de Confidentialité</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_terms">Mentions Légales</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="contact.html" data-i18n="footer_contact">Contact Us</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5" href="https://instagram.com" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot IA Widget -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <!-- Chat Button -->
+    <button onclick="toggleChatbot()" class="w-14 h-14 terracotta-bg text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-transform duration-200">
+      <span class="material-symbols-outlined text-3xl" id="chat-icon">forum</span>
+    </button>
+    
+    <!-- Chat Window -->
+    <div id="chat-window" class="hidden absolute bottom-16 right-0 w-[360px] md:w-[400px] h-[500px] bg-white text-on-surface rounded-xl shadow-2xl flex flex-col overflow-hidden border border-outline-variant/30">
+      <div class="terracotta-bg text-white p-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined">smart_toy</span>
+          <span class="font-display font-bold text-sm" data-i18n="chat_title">Assistant IA de Recherche</span>
+        </div>
+        <button onclick="toggleChatbot()" class="text-white hover:opacity-85">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <!-- Messages Panel -->
+      <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4 text-sm scroll-smooth">
+        <!-- Message list dynamically built -->
+      </div>
+      
+      <!-- Input Box -->
+      <form id="chat-form" onsubmit="handleChatSubmit(event)" class="border-t border-outline-variant/30 p-3 bg-surface-container-low flex gap-2">
+        <input type="text" id="chat-input" data-i18n-placeholder="chat_placeholder" placeholder="Ex: Riad avec piscine sous 500k EUR..." class="flex-grow bg-white border border-outline-variant/40 rounded-full px-4 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" required />
+        <button type="submit" class="terracotta-bg text-white rounded-full w-10 h-10 flex items-center justify-center hover:opacity-90">
+          <span class="material-symbols-outlined">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared Data & i18n Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+
+  <script>
+    // Search form type selector
+    let searchType = "sale";
+
+    function setSearchType(type) {
+      searchType = type;
+      const tabBuy = document.getElementById("tab-buy");
+      const tabRent = document.getElementById("tab-rent");
+      
+      if (type === "sale") {
+        tabBuy.className = "font-bold uppercase tracking-wider text-primary border-b-2 border-primary pb-2 px-4 transition-all";
+        tabRent.className = "font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary pb-2 px-4 transition-all";
+      } else {
+        tabRent.className = "font-bold uppercase tracking-wider text-primary border-b-2 border-primary pb-2 px-4 transition-all";
+        tabBuy.className = "font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary pb-2 px-4 transition-all";
+      }
+    }
+
+    function triggerSearch() {
+      const category = document.getElementById("search-category").value;
+      const sector = document.getElementById("search-sector").value;
+      const budget = document.getElementById("search-budget").value;
+      
+      let url = `search.html?type=${searchType}`;
+      if (category) url += `&category=${category}`;
+      if (sector) url += `&sector=${sector}`;
+      if (budget) url += `&budget=${budget}`;
+      
+      window.location.href = url;
+    }
+
+    // Dynamic slider backgrounds (4 items)
+    const sliders = [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCPwLNIeP-btd-hLfYEzQgi8fm-UOgt4eURpLZl_9PtTdTpefKW1Zi6QVtxMEBI6zu2WCDpqMiBWO6VjMd7VfeDmoXpJTRVnxH6BDlpSBX_Ryf0xlRntGb0k-qkm8GQ4iPo3qIyInKF9MX3ANmK7uNAFGYpEOHCJLW0F9A5RIk4sKHQtpzt_Elv41PtFhFy8soLX82b03mc8y4CEzbaKQGVAa6bT1V3Hd8EBfL9u3BK6lrtUxJGI9fpkOpcvXe3JOzUc6sgWyEi3spS",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAaMggQuQhIPXtYu8PkoZWKir2-ycaRlC5M2jZ0nfYt34YXby6xhxYZFVg2YhYsVKeCm26a_eChT3U2mIzW7lHVHSmaWmU2NHdtcBd-UIrGktNGgrjEKJLFH_-fTUFJvNIycOVJv2VecD5x4jusTn31SxeTTcKcpcfTiU02Jn4NPy7YMZUvBFjTXgDsZcabCqJU2mD9HLn8fgB6KZSHcGuIOn89wyTc9JDLzz5TRZyurWCJ-PimiVjOtYPFkxiQ-gMKLEwl5rLpb8G7",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuC-NAfsA12QVOfBancSRSFzvMJOkDDtvfgWeSi50pu9ykDnVl0Ak5o7eCpMbMcr3XomSNdXx8uY4IdFvOYhsYZbs7unx_yy9gtnAfJJkZQZ_kLMr-9u6XCoH0hh9JAsFHxewJ3YwYwlphqO66GdjH9gFgZxhxMTK8PbamV5pGJ1Sh8RIUEoTxkYhPnsc6gI_PIhWKYcr2jdqWnY7QMEoKKZXLirYHzi6cljrhJFkDw7eHsRtLbJLLxtPFMpmkaZBcH4pup4Y2J6b",
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811"
+    ];
+    let slideIndex = 0;
+    setInterval(() => {
+      slideIndex = (slideIndex + 1) % sliders.length;
+      document.getElementById("hero-slider").style.backgroundImage = `url('${sliders[slideIndex]}')`;
+    }, 6000);
+
+    // Render Featured Listings
+    function renderFeatured() {
+      const grid = document.getElementById("featured-listings-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const currentLang = window.I18nState.lang;
+      // Get first 3 listings for featured grid
+      const featured = window.PROPERTIES.slice(0, 3);
+
+      featured.forEach(item => {
+        const title = item.title[currentLang] || item.title.fr;
+        const category = item.category[currentLang] || item.category.fr;
+        const location = item.locationName[currentLang] || item.locationName.fr;
+        const formattedPrice = window.formatPrice(item.priceMAD);
+        
+        const card = document.createElement("div");
+        card.className = "group bg-white rounded-lg overflow-hidden border border-outline-variant/30 shadow-md hover:shadow-lg transition-all duration-300 flex flex-col";
+        
+        card.innerHTML = `
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="${item.images[0]}" alt="${title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 flex flex-col gap-2">
+              <span class="text-[10px] uppercase font-bold tracking-widest bg-white/90 text-primary px-3 py-1 rounded-full border border-outline-variant/40 shadow-sm">${category}</span>
+              ${item.foreignerEligible ? `<span class="text-[10px] uppercase font-bold tracking-widest terracotta-bg text-white px-3 py-1 rounded-full shadow-sm" data-i18n="badge_verified">${TRANSLATIONS.badge_verified[currentLang]}</span>` : ""}
+            </div>
+            <button onclick="toggleFav('${item.id}', event)" class="absolute top-4 right-4 rtl:right-auto rtl:left-4 w-9 h-9 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-on-surface hover:text-primary transition-all duration-200" id="fav-btn-${item.id}">
+              <span class="material-symbols-outlined text-xl ${isFavorite(item.id) ? 'fill-current text-primary' : ''}">favorite</span>
+            </button>
+          </div>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase font-bold tracking-widest text-primary block mb-1">${location}</span>
+              <h3 class="font-display text-xl mb-3 text-on-surface font-semibold line-clamp-1">${title}</h3>
+              <p class="text-xs text-on-surface-variant font-body leading-relaxed mb-6 line-clamp-2">${item.shortDescription[currentLang]}</p>
+            </div>
+            <div>
+              <div class="flex items-center gap-6 border-t border-outline-variant/20 pt-4 mb-4 text-on-surface-variant text-xs">
+                <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">bed</span><span>${item.beds}</span></div>
+                <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">bathtub</span><span>${item.baths}</span></div>
+                <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">straighten</span><span>${item.surface} m²</span></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-display text-lg text-primary font-bold">${formattedPrice}${item.type === 'rent' ? '/m' : ''}</span>
+                <a href="property.html?id=${item.id}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors">
+                  <span data-i18n="view_details">${TRANSLATIONS.view_details[currentLang]}</span>
+                  <span class="material-symbols-outlined text-sm direction-icon">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Favorites support
+    function getFavorites() {
+      return JSON.parse(localStorage.getItem("riad_elite_favs") || "[]");
+    }
+
+    function isFavorite(id) {
+      return getFavorites().includes(id);
+    }
+
+    function toggleFav(id, event) {
+      if (event) event.preventDefault();
+      let favs = getFavorites();
+      if (favs.includes(id)) {
+        favs = favs.filter(f => f !== id);
+      } else {
+        favs.push(id);
+      }
+      localStorage.setItem("riad_elite_favs", JSON.stringify(favs));
+      
+      const el = document.querySelector(`#fav-btn-${id} span`);
+      if (el) {
+        if (favs.includes(id)) {
+          el.classList.add("fill-current", "text-primary");
+        } else {
+          el.classList.remove("fill-current", "text-primary");
+        }
+      }
+    }
+
+    // Chatbot window toggle
+    let isChatOpen = false;
+    function toggleChatbot() {
+      const win = document.getElementById("chat-window");
+      const icon = document.getElementById("chat-icon");
+      isChatOpen = !isChatOpen;
+      if (isChatOpen) {
+        win.classList.remove("hidden");
+        icon.textContent = "close";
+        // Welcome message if chat empty
+        const msgs = document.getElementById("chat-messages");
+        if (msgs.innerHTML.trim() === "") {
+          addChatMessage("bot", TRANSLATIONS.chat_welcome[window.I18nState.lang]);
+        }
+      } else {
+        win.classList.add("hidden");
+        icon.textContent = "forum";
+      }
+    }
+
+    function addChatMessage(sender, text, items = []) {
+      const msgs = document.getElementById("chat-messages");
+      const div = document.createElement("div");
+      div.className = sender === "user" ? "flex justify-end" : "flex justify-start";
+      
+      let itemHtml = "";
+      if (items.length > 0) {
+        itemHtml = `<div class="grid grid-cols-1 gap-2 mt-2">`;
+        items.forEach(it => {
+          const formattedP = window.formatPrice(it.priceMAD);
+          const title = it.title[window.I18nState.lang] || it.title.fr;
+          itemHtml += `
+            <a href="property.html?id=${it.id}" class="flex gap-2 items-center p-2 bg-surface-container-low border border-outline-variant/40 rounded hover:border-primary transition-all text-xs font-semibold text-on-surface">
+              <img src="${it.images[0]}" class="w-12 h-12 object-cover rounded" />
+              <div>
+                <p class="truncate w-44 font-display font-bold">${title}</p>
+                <p class="text-[10px] text-primary">${formattedP}</p>
+              </div>
+            </a>
+          `;
+        });
+        itemHtml += `</div>`;
+      }
+
+      div.innerHTML = `
+        <div class="max-w-[80%] rounded-lg p-3 ${sender === 'user' ? 'bg-primary text-white rounded-br-none' : 'bg-surface-container-low text-on-surface rounded-bl-none'}">
+          <p>${text}</p>
+          ${itemHtml}
+        </div>
+      `;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const query = input.value.trim().toLowerCase();
+      if (!query) return;
+
+      addChatMessage("user", input.value);
+      input.value = "";
+
+      // Perform a search on properties in data.js
+      // Scan keywords: category (riad, villa, appart), neighborhood (medina, palmeraie, gueliz, ourika), price (under X MAD/EUR), pool/piscine
+      setTimeout(() => {
+        const lang = window.I18nState.lang;
+        let matched = window.PROPERTIES;
+
+        // Check category
+        if (query.includes("riad")) {
+          matched = matched.filter(p => p.category.fr.toLowerCase().includes("riad") || p.title.fr.toLowerCase().includes("riad"));
+        } else if (query.includes("villa")) {
+          matched = matched.filter(p => p.category.fr.toLowerCase().includes("villa") || p.title.fr.toLowerCase().includes("villa"));
+        } else if (query.includes("appartement") || query.includes("apartment") || query.includes("shqa") || query.includes("شقة")) {
+          matched = matched.filter(p => p.category.fr.toLowerCase().includes("appartement") || p.title.fr.toLowerCase().includes("appartement"));
+        }
+
+        // Check neighborhood
+        if (query.includes("medina") || query.includes("médina") || query.includes("المدينة")) {
+          matched = matched.filter(p => p.locationName.fr.toLowerCase().includes("medina") || p.locationName.fr.toLowerCase().includes("médina"));
+        } else if (query.includes("palmeraie") || query.includes("النخيل")) {
+          matched = matched.filter(p => p.locationName.fr.toLowerCase().includes("palmeraie"));
+        } else if (query.includes("gueliz") || query.includes("guéliz") || query.includes("جيليز")) {
+          matched = matched.filter(p => p.locationName.fr.toLowerCase().includes("gueliz") || p.locationName.fr.toLowerCase().includes("guéliz"));
+        } else if (query.includes("ourika") || query.includes("أوريكا")) {
+          matched = matched.filter(p => p.locationName.fr.toLowerCase().includes("ourika"));
+        }
+
+        // Check pools
+        if (query.includes("piscine") || query.includes("pool") || query.includes("mسبح") || query.includes("bassin")) {
+          matched = matched.filter(p => p.amenities.some(a => a.id === "pool" || a.id === "jacuzzi" || a.id === "garden"));
+        }
+
+        // Check price matches (under X EUR / USD / MAD)
+        // Extract numbers
+        const numbers = query.match(/\d+/g);
+        if (numbers) {
+          const num = parseInt(numbers[0]);
+          let parsedValInMAD = num;
+          
+          if (query.includes("eur") || query.includes("euro") || query.includes("yoro")) {
+            parsedValInMAD = num / window.EXCHANGE_RATES.EUR;
+          } else if (query.includes("usd") || query.includes("dollar") || query.includes("دولار")) {
+            parsedValInMAD = num / window.EXCHANGE_RATES.USD;
+          } else if (query.includes("k") || query.includes("mille")) {
+            // E.g. under 500k -> 500000
+            parsedValInMAD = num * 1000;
+            if (query.includes("eur") || query.includes("euro")) {
+              parsedValInMAD = (num * 1000) / window.EXCHANGE_RATES.EUR;
+            }
+          }
+          
+          // E.g. "under" or "moins de" or "أقل من"
+          if (query.includes("under") || query.includes("moins") || query.includes("max") || query.includes("أقل") || query.includes("تحت")) {
+            matched = matched.filter(p => p.priceMAD <= parsedValInMAD);
+          }
+        }
+
+        if (matched.length > 0) {
+          addChatMessage("bot", TRANSLATIONS.chat_match_prefix[lang], matched);
+        } else {
+          addChatMessage("bot", TRANSLATIONS.chat_no_match[lang]);
+        }
+      }, 700);
+    }
+
+    // Refresh listings when language or currency updates
+    window.addEventListener("riad_elite_i18n_changed", () => {
+      renderFeatured();
+    });
+
+    // Run on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFeatured();
+    });
+  </script>
+</body>
+</html>

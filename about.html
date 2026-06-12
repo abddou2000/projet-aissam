@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title data-i18n="nav_about">L'Agence | Riad Elite Marrakech</title>
+  
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#884b3a", // Terracotta
+            "secondary": "#735c00",
+            "brass": "#e9c349", // Laiton/Gold
+            "background": "#fcf9f8",
+            "surface-container-low": "#f6f3f2",
+            "surface-container-high": "#eae7e7",
+            "on-surface": "#1c1b1b",
+            "on-surface-variant": "#53433f",
+            "outline-variant": "#d8c2bc",
+            "primary-container": "#a66351",
+            "on-primary-container": "#fffbff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "unit": "8px",
+            "container-max": "1440px",
+            "margin-mobile": "20px"
+          },
+          fontFamily: {
+            "display": ["Libre Caslon Text", "serif"],
+            "body": ["Manrope", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fcf9f8; color: #1c1b1b; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .brass-border { border: 1px solid #e9c349; }
+    .terracotta-bg { background-color: #884b3a; }
+    
+    /* Layout Translation classes */
+    html[lang="fr"] .lang-fr { display: block; }
+    html[lang="fr"] .lang-en, html[lang="fr"] .lang-ar { display: none; }
+    
+    html[lang="en"] .lang-en { display: block; }
+    html[lang="en"] .lang-fr, html[lang="en"] .lang-ar { display: none; }
+    
+    html[lang="ar"] .lang-ar { display: block; }
+    html[lang="ar"] .lang-fr, html[lang="ar"] .lang-en { display: none; }
+  </style>
+</head>
+<body class="font-body text-base antialiased flex flex-col min-h-screen">
+
+  <!-- Header Section -->
+  <header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max mx-auto">
+      <div class="flex items-center gap-8">
+        <a class="font-display text-3xl font-bold text-primary tracking-tight" href="index.html">Riad Elite</a>
+        <nav class="hidden md:flex gap-8 items-center">
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="search.html" data-i18n="nav_listings">Listings</a>
+          <a class="font-body text-sm uppercase tracking-wider text-primary border-b border-primary pb-1 cursor-pointer" href="about.html" data-i18n="nav_about">About</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="contact.html" data-i18n="nav_contact">Contact</a>
+        </nav>
+      </div>
+      
+      <!-- Selectors -->
+      <div class="flex items-center gap-6 text-sm uppercase tracking-wider">
+        <!-- Language Switcher -->
+        <div class="flex gap-2">
+          <span class="cursor-pointer font-bold select-none text-primary" data-lang-select="fr">FR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="en">EN</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="ar">AR</span>
+        </div>
+        <!-- Currency Switcher -->
+        <div class="flex gap-2 font-bold border-l border-outline-variant/30 pl-4 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-4">
+          <span class="cursor-pointer select-none text-primary" data-currency-select="MAD">MAD</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="EUR">EUR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="USD">USD</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow pt-24">
+    
+    <!-- Hero / Intro -->
+    <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto text-center">
+      <h1 class="font-display text-4xl md:text-5xl text-primary font-bold mb-6" data-i18n="nav_about">L'Agence Riad Elite</h1>
+      <div class="w-16 h-0.5 bg-brass mx-auto mb-8"></div>
+      
+      <!-- French intro -->
+      <div class="lang-fr text-lg text-on-surface-variant leading-relaxed font-body space-y-4">
+        <p>Fondée sur une connaissance intime de la ville ocre, Riad Elite est l'agence de référence pour les acquéreurs et investisseurs exigeants à Marrakech.</p>
+        <p>Notre mission dépasse la simple transaction : nous offrons un accompagnement juridique, fiscal et technique complet pour garantir la parfaite sécurité de vos investissements au Maroc.</p>
+      </div>
+      <!-- English intro -->
+      <div class="lang-en text-lg text-on-surface-variant leading-relaxed font-body space-y-4">
+        <p>Founded on an intimate knowledge of the Ochre City, Riad Elite is the leading boutique agency for demanding buyers and investors in Marrakech.</p>
+        <p>Our mission goes beyond property brokerage: we provide complete legal, fiscal, and technical guidance to guarantee the absolute security of your real estate acquisitions in Morocco.</p>
+      </div>
+      <!-- Arabic intro -->
+      <div class="lang-ar text-lg text-on-surface-variant leading-relaxed font-body space-y-4 text-center">
+        <p>تأسست وكالة رياض إيليت بناءً على معرفة دقيقة بالمدينة الحمراء، وهي الوكالة المرجعية للمشترين والمستثمرين المتطلبين في مراكش.</p>
+        <p>تتجاوز مهمتنا مجرد الوساطة العقارية: نحن نقدم مواكبة قانونية، ضريبية وتقنية كاملة لضمان الأمن التام لاستثماراتكم في المغرب.</p>
+      </div>
+    </section>
+
+    <!-- Meet the Team -->
+    <section class="py-20 bg-surface-container-low/40 border-y border-outline-variant/30 px-margin-mobile md:px-margin-desktop">
+      <div class="max-w-container-max mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="font-display text-3xl text-on-surface mb-3">Notre Équipe</h2>
+          <div class="w-16 h-0.5 bg-brass mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Member 1 -->
+          <div class="bg-white p-6 rounded-lg border border-outline-variant/30 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-brass">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a" class="w-full h-full object-cover" alt="Youssef Benjelloun" />
+            </div>
+            <h4 class="font-display text-xl font-bold text-on-surface">Youssef Benjelloun</h4>
+            <p class="text-xs text-primary font-semibold uppercase tracking-widest mb-4">Directeur Associé</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-fr">Spécialiste de l'immobilier historique de la Médina et du conseil en investissement depuis 15 ans.</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-en">Specialist in historic Medina properties and real estate investment consulting for 15 years.</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-ar">متخصص في العقارات التاريخية بالمدينة العتيقة والاستشارات الاستثمارية منذ 15 عاماً.</p>
+          </div>
+
+          <!-- Member 2 -->
+          <div class="bg-white p-6 rounded-lg border border-outline-variant/30 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-brass">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2" class="w-full h-full object-cover" alt="Sarah Dupont" />
+            </div>
+            <h4 class="font-display text-xl font-bold text-on-surface">Sarah Dupont</h4>
+            <p class="text-xs text-primary font-semibold uppercase tracking-widest mb-4">Relations Internationales</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-fr">Accompagne nos clients européens et du Golfe dans toutes leurs démarches d'acquisition et d'installation.</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-en">Guides our European and Gulf clients through all their acquisition and relocation procedures.</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-ar">ترافق عملاءنا الأوروبيين ومنطقة الخليج في جميع إجراءات الشراء والاستقرار.</p>
+          </div>
+
+          <!-- Member 3 -->
+          <div class="bg-white p-6 rounded-lg border border-outline-variant/30 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-brass">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7" class="w-full h-full object-cover" alt="Me Karim Alami" />
+            </div>
+            <h4 class="font-display text-xl font-bold text-on-surface">Karim Alami</h4>
+            <p class="text-xs text-primary font-semibold uppercase tracking-widest mb-4">Conseil Juridique</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-fr">Veille à la parfaite conformité juridique des titres fonciers et coordonne les comptes séquestres avec les notaires.</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-en">Ensures perfect legal compliance of properties and coordinates escrow accounts with notary partners.</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed font-body lang-ar">يسهر على المطابقة القانونية للرسوم العقارية وينسق حسابات الضمان مع الموثقين.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Legal & Foreign Acquisition Guide -->
+    <section class="py-24 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl text-on-surface mb-3" data-i18n="guide_title">Guide Juridique de l'Acquéreur</h2>
+        <div class="w-16 h-0.5 bg-brass mx-auto"></div>
+      </div>
+
+      <!-- French Guide -->
+      <div class="lang-fr space-y-10 font-body text-sm text-on-surface-variant leading-relaxed">
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">1. L'acquisition immobilière est-elle autorisée pour les étrangers ?</h3>
+          <p>Oui, l'acquisition d'un bien immobilier urbain (riad, appartement, villa en zone urbaine) est autorisée à 100% pour les ressortissants étrangers. Pour les zones agricoles, l'acquisition est possible sous réserve de l'obtention d'une Vocation Non Agricole (VNA) définitive auprès de l'administration marocaine.</p>
+        </div>
+
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">2. Qu'est-ce que le Titre Foncier (Conservation Foncière) ?</h3>
+          <p>C'est le système cadastral marocain, similaire au cadastre européen, géré par l'ANCFCC. Il offre une sécurité juridique absolue : un bien titré a un numéro de titre unique, une superficie garantie par géomètre, et l'historique des propriétaires. Nous ne vendons <strong>que des biens titrés</strong> (Melkia convertie ou en cours de validation finale assistée).</p>
+        </div>
+
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">3. Le rôle du Notaire et le Compte Séquestre</h3>
+          <p>Toute transaction immobilière de biens titrés au Maroc doit être rédigée par un notaire assermenté. Les fonds de la transaction sont versés par l'acquéreur sur le <strong>compte séquestre du notaire à la CDG (Caisse de Dépôt et de Gestion)</strong>. Aucun fonds ne doit être versé directement au vendeur avant signature de l'acte définitif.</p>
+        </div>
+
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">4. La convertibilité des devises (Office des Changes)</h3>
+          <p>Lorsque vous transférez vos fonds d'achat depuis l'étranger vers le Maroc, la banque marocaine émet un <strong>formulaire de convertibilité</strong> (enregistré auprès de la Banque Al-Maghrib). Cela vous garantit le droit de retransférer l'intégralité du capital et des plus-values vers votre pays d'origine lors de la revente du bien.</p>
+        </div>
+      </div>
+
+      <!-- English Guide -->
+      <div class="lang-en space-y-10 font-body text-sm text-on-surface-variant leading-relaxed">
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">1. Can foreigners legally buy real estate in Morocco?</h3>
+          <p>Yes, the acquisition of urban properties (riads, apartments, villas in urban zones) is 100% legal for foreign nationals. For agricultural zones, foreigners can buy once they receive a permanent Non-Agricultural Designation (Vocation Non Agricole - VNA) from local authorities.</p>
+        </div>
+
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">2. What is a Registered Land Title (Titre Foncier)?</h3>
+          <p>The Moroccan land registry registry (managed by ANCFCC) provides absolute legal protection. A registered title secures ownership, coordinates verified by topographers, and traces previous history. Our agency **only offers registered properties** to secure buyer capital.</p>
+        </div>
+
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">3. Notary Role &amp; Mandatory Escrow Account</h3>
+          <p>All real estate deeds for registered properties in Morocco must be executed by a licensed notary public. All transaction payments must be wired to the **notary's official escrow account at the CDG (state deposit fund)**. Under no circumstances should funds be sent directly to the seller before final signing.</p>
+        </div>
+
+        <div class="border-l-4 border-primary pl-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">4. Currency Convertibility &amp; Repatriation Rights</h3>
+          <p>When you transfer foreign funds to Morocco for an acquisition, the receiving bank files a **Convertibility Form** with Banque Al-Maghrib. This guarantees your absolute right to re-transfer the full capital and subsequent capital gains back to your home country upon selling the property.</p>
+        </div>
+      </div>
+
+      <!-- Arabic Guide -->
+      <div class="lang-ar space-y-10 font-body text-sm text-on-surface-variant leading-relaxed text-right">
+        <div class="border-r-4 border-primary pr-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">1. هل يسمح للأجانب بتملك العقارات في المغرب ؟</h3>
+          <p>نعم، يسمح للمواطنين الأجانب بتملك العقارات الحضرية (الرياض، الشقق، الفيلات في المناطق الحضرية) بنسبة 100%. أما بالنسبة للمناطق الفلاحية، فإن التملك متاح بشرط الحصول على رخصة الاستثناء (صبغة غير فلاحية - VNA) من الإدارة المغربية.</p>
+        </div>
+
+        <div class="border-r-4 border-primary pr-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">2. ما هو الرسم العقاري (التحفيظ العقاري) ؟</h3>
+          <p>هو نظام سجلات الأراضي المغربي الذي تديره الوكالة الوطنية للمحافظة العقارية (ANCFCC). يوفر هذا النظام حماية قانونية مطلقة: فكل عقار محفظ يحمل رقم رسم فريد ومساحة مضمونة من المهندس الطبغرافي وسجل الملاك. وكالتنا **لا تعرض سوى العقارات المحفظة** لضمان سلامة أموالكم.</p>
+        </div>
+
+        <div class="border-r-4 border-primary pr-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">3. دور الموثق وحساب الضمان</h3>
+          <p>يجب تحرير جميع المعاملات العقارية المتعلقة بالعقارات المحفظة في المغرب من طرف موثق معتمد. وتُدفع أموال الصفقة من طرف المشتري في **حساب الضمان الخاص بالموثق لدى صندوق الإيداع والتدبير (CDG)**. لا يجب دفع أي أموال للبائع مباشرة قبل توقيع العقد النهائي.</p>
+        </div>
+
+        <div class="border-r-4 border-primary pr-4 py-2">
+          <h3 class="font-display text-lg text-on-surface font-bold mb-2">4. قابلية تحويل العملات وحق إعادة التصدير</h3>
+          <p>عند تحويل الأموال من الخارج إلى المغرب لإتمام الشراء، يقوم البنك المغربي بإصدار **ورقة تحويل** (مسجلة لدى بنك المغرب). يضمن لك هذا الإجراء الحق المطلق في إعادة تحويل رأس المال الكامل والأرباح الرأسمالية إلى بلدك الأصلي في حالة إعادة بيع العقار.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Law compliance banner block -->
+    <section class="py-12 bg-surface-container-low border-t border-outline-variant/30 text-[10px] text-on-surface-variant font-body">
+      <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center space-y-2">
+        <p class="lang-fr">Conformité légale : Riad Elite traite vos coordonnées en conformité avec la loi marocaine 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel. Autorisation CNDP en cours.</p>
+        <p class="lang-en">Legal compliance: Riad Elite processes your data in compliance with Moroccan Law 09-08 regarding the protection of individuals with regard to the processing of personal data. CNDP authorization active.</p>
+        <p class="lang-ar">الامتثال القانوني: تقوم وكالة رياض إيليت بمعالجة بياناتكم وفقاً للقانون المغربي 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full mt-auto bg-surface-container-low border-t border-outline-variant/40">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-gutter gap-gutter max-w-container-max mx-auto text-sm">
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a class="font-display text-2xl text-primary font-bold" href="index.html">Riad Elite</a>
+        <p class="text-on-surface-variant" data-i18n="footer_rights">© 2026 Riad Elite Marrakech. Tous droits réservés.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-on-surface-variant">
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_privacy">Politique de Confidentialité</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_terms">Mentions Légales</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="contact.html" data-i18n="footer_contact">Contact Us</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5" href="https://instagram.com" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Data & i18n Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

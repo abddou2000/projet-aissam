@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title data-i18n="nav_contact">Contact | Riad Elite Marrakech</title>
+  
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#884b3a", // Terracotta
+            "secondary": "#735c00",
+            "brass": "#e9c349", // Laiton/Gold
+            "background": "#fcf9f8",
+            "surface-container-low": "#f6f3f2",
+            "surface-container-high": "#eae7e7",
+            "on-surface": "#1c1b1b",
+            "on-surface-variant": "#53433f",
+            "outline-variant": "#d8c2bc",
+            "primary-container": "#a66351",
+            "on-primary-container": "#fffbff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "gutter": "24px",
+            "unit": "8px",
+            "container-max": "1440px",
+            "margin-mobile": "20px"
+          },
+          fontFamily: {
+            "display": ["Libre Caslon Text", "serif"],
+            "body": ["Manrope", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #fcf9f8; color: #1c1b1b; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .brass-border { border: 1px solid #e9c349; }
+    .terracotta-bg { background-color: #884b3a; }
+    #office-map { height: 350px; width: 100%; }
+    
+    html[lang="fr"] .lang-fr { display: block; }
+    html[lang="fr"] .lang-en, html[lang="fr"] .lang-ar { display: none; }
+    
+    html[lang="en"] .lang-en { display: block; }
+    html[lang="en"] .lang-fr, html[lang="en"] .lang-ar { display: none; }
+    
+    html[lang="ar"] .lang-ar { display: block; }
+    html[lang="ar"] .lang-fr, html[lang="ar"] .lang-en { display: none; }
+  </style>
+</head>
+<body class="font-body text-base antialiased flex flex-col min-h-screen">
+
+  <!-- Header Section -->
+  <header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-container-max mx-auto">
+      <div class="flex items-center gap-8">
+        <a class="font-display text-3xl font-bold text-primary tracking-tight" href="index.html">Riad Elite</a>
+        <nav class="hidden md:flex gap-8 items-center">
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="search.html" data-i18n="nav_listings">Listings</a>
+          <a class="font-body text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300 cursor-pointer" href="about.html" data-i18n="nav_about">About</a>
+          <a class="font-body text-sm uppercase tracking-wider text-primary border-b border-primary pb-1 cursor-pointer" href="contact.html" data-i18n="nav_contact">Contact</a>
+        </nav>
+      </div>
+      
+      <!-- Selectors -->
+      <div class="flex items-center gap-6 text-sm uppercase tracking-wider">
+        <!-- Language Switcher -->
+        <div class="flex gap-2">
+          <span class="cursor-pointer font-bold select-none text-primary" data-lang-select="fr">FR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="en">EN</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-lang-select="ar">AR</span>
+        </div>
+        <!-- Currency Switcher -->
+        <div class="flex gap-2 font-bold border-l border-outline-variant/30 pl-4 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-4">
+          <span class="cursor-pointer select-none text-primary" data-currency-select="MAD">MAD</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="EUR">EUR</span>
+          <span class="text-on-surface-variant opacity-30 select-none">|</span>
+          <span class="cursor-pointer select-none text-on-surface-variant hover:text-primary transition-colors" data-currency-select="USD">USD</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow pt-24">
+    
+    <!-- Title Section -->
+    <section class="py-16 text-center px-margin-mobile">
+      <h1 class="font-display text-4xl md:text-5xl text-primary font-bold mb-4" data-i18n="nav_contact">Contactez-nous</h1>
+      <div class="w-16 h-0.5 bg-brass mx-auto mb-6"></div>
+      <p class="text-on-surface-variant text-base font-body max-w-xl mx-auto" data-i18n="contact_subtitle">Un accompagnement personnalisé pour votre projet à Marrakech</p>
+    </section>
+
+    <!-- Content Split Panel (Form + Scheduler) -->
+    <section class="pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Left: Contact info & Office location map -->
+      <div class="lg:col-span-5 space-y-8">
+        <!-- NAP local SEO info box -->
+        <div class="p-6 bg-surface-container-low border border-outline-variant/30 rounded-lg space-y-4">
+          <h3 class="font-display text-xl text-primary font-bold">Riad Elite Marrakech</h3>
+          <div class="flex items-start gap-3 text-sm text-on-surface-variant font-body">
+            <span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+            <p>45 Avenue Mohammed V, Guéliz, Marrakech, 40000, Maroc</p>
+          </div>
+          <div class="flex items-start gap-3 text-sm text-on-surface-variant font-body">
+            <span class="material-symbols-outlined text-primary mt-0.5">call</span>
+            <p>+212 524 40 40 40</p>
+          </div>
+          <div class="flex items-start gap-3 text-sm text-on-surface-variant font-body">
+            <span class="material-symbols-outlined text-primary mt-0.5">mail</span>
+            <p>contact@riad-elite.com</p>
+          </div>
+        </div>
+
+        <!-- Office Map -->
+        <div class="rounded-lg overflow-hidden border border-outline-variant/40 shadow-sm relative">
+          <div id="office-map"></div>
+        </div>
+      </div>
+
+      <!-- Right: Form & Scheduler widget -->
+      <div class="lg:col-span-7 space-y-12">
+        
+        <!-- Live Visit Scheduler Mock -->
+        <div class="p-6 bg-white border border-outline-variant/30 rounded-lg shadow-md">
+          <div class="flex items-center gap-2.5 mb-6">
+            <span class="material-symbols-outlined text-primary text-2xl">calendar_month</span>
+            <h3 class="font-display text-xl text-on-surface font-bold">Prendre Rendez-vous</h3>
+          </div>
+          
+          <form id="scheduler-form" onsubmit="handleSchedulerSubmit(event)" class="space-y-4 text-xs font-body">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider font-bold mb-2">Date</label>
+                <input type="date" id="schedule-date" class="w-full border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" required />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider font-bold mb-2">Heure</label>
+                <select id="schedule-time" class="w-full border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" required>
+                  <option value="09:00">09:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="16:00">16:00</option>
+                </select>
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-bold mb-2">Type de Visite</label>
+              <div class="flex gap-6 py-1">
+                <label class="flex items-center gap-2 text-on-surface font-semibold">
+                  <input type="radio" name="visit-type" value="physical" checked class="text-primary focus:ring-primary" />
+                  <span>Présentielle (Marrakech)</span>
+                </label>
+                <label class="flex items-center gap-2 text-on-surface font-semibold">
+                  <input type="radio" name="visit-type" value="video" class="text-primary focus:ring-primary" />
+                  <span>Visioconférence (Google Meet)</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 border border-primary text-primary font-bold uppercase tracking-widest hover:bg-primary/5 transition-colors">
+              Valider le Rendez-vous
+            </button>
+          </form>
+        </div>
+
+        <!-- Classic Contact Form -->
+        <div class="p-6 bg-surface-container-low border border-outline-variant/30 rounded-lg shadow-sm">
+          <div class="flex items-center gap-2.5 mb-6">
+            <span class="material-symbols-outlined text-primary text-2xl">chat</span>
+            <h3 class="font-display text-xl text-on-surface font-bold" data-i18n="contact_title">Contactez nos experts</h3>
+          </div>
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 text-xs font-body">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider font-bold mb-2" data-i18n="form_name">Nom Complet</label>
+                <input class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Votre nom" type="text" required/>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider font-bold mb-2" data-i18n="form_email">Email</label>
+                <input class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="votre@email.com" type="email" required/>
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-bold mb-2" data-i18n="form_phone">Téléphone</label>
+              <input class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="+33 6 ..." type="tel"/>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider font-bold mb-2" data-i18n="form_message">Message</label>
+              <textarea class="w-full bg-white border border-outline-variant/50 rounded py-2 px-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none resize-none" placeholder="Décrivez votre projet immobilier (achat, location, budget...)" rows="4" required></textarea>
+            </div>
+            
+            <div class="flex items-start gap-2 py-2">
+              <input type="checkbox" required class="rounded text-primary focus:ring-primary mt-0.5" />
+              <span class="text-[10px] leading-relaxed text-on-surface-variant" data-i18n="form_consent">J'accepte le traitement de mes données personnelles conformément à la loi 09-08 (Maroc).</span>
+            </div>
+
+            <button type="submit" class="w-full py-4 terracotta-bg text-white font-bold uppercase tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm">
+              <span class="material-symbols-outlined text-sm">send</span>
+              <span data-i18n="form_submit">Envoyer la demande</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full mt-auto bg-surface-container-low border-t border-outline-variant/40">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-gutter gap-gutter max-w-container-max mx-auto text-sm">
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a class="font-display text-2xl text-primary font-bold" href="index.html">Riad Elite</a>
+        <p class="text-on-surface-variant" data-i18n="footer_rights">© 2026 Riad Elite Marrakech. Tous droits réservés.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-on-surface-variant">
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_privacy">Politique de Confidentialité</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="#" data-i18n="footer_terms">Mentions Légales</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5 cursor-pointer" href="contact.html" data-i18n="footer_contact">Contact Us</a>
+        <a class="hover:text-primary transition-all inline-block hover:-translate-y-0.5" href="https://instagram.com" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Data & i18n Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    let map;
+
+    // Load office map
+    function initOfficeMap() {
+      // Guéliz, Avenue Mohammed V coordinates
+      const officeCoords = [31.6348, -8.0125];
+      
+      map = L.map('office-map', {
+        zoomControl: false,
+        attributionControl: false
+      }).setView(officeCoords, 15);
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 18
+      }).addTo(map);
+
+      // Office marker icon
+      const customPin = L.divIcon({
+        className: 'custom-pin-parent',
+        html: `<div class="w-5 h-5 bg-primary rounded-full border-2 border-white shadow-lg flex items-center justify-center text-white"><span class="material-symbols-outlined text-xs">store</span></div>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+
+      L.marker(officeCoords, { icon: customPin }).addTo(map)
+        .bindPopup("<div class='font-body text-xs font-bold text-on-surface'>Riad Elite Marrakech<br>45 Avenue Mohammed V</div>", { closeButton: false })
+        .openPopup();
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      alert("Votre message a bien été envoyé ! Nos conseillers vous contacteront sous 24h.");
+      e.target.reset();
+    }
+
+    function handleSchedulerSubmit(e) {
+      e.preventDefault();
+      const date = document.getElementById("schedule-date").value;
+      const time = document.getElementById("schedule-time").value;
+      const type = e.target.querySelector('input[name="visit-type"]:checked').value;
+      
+      const typeLabel = type === "video" ? "visioconférence (Google Meet)" : "visite physique (Marrakech)";
+      alert(`Votre rendez-vous du ${date} à ${time} pour une ${typeLabel} est validé ! Un email de confirmation vous a été envoyé.`);
+      e.target.reset();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initOfficeMap();
+    });
+  </script>
+</body>
+</html>
